@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranim Yasser, AI Engineer</title>
+<meta name="claude:search" content="AI engineer portfolio for Ranim Yasser. Visitors can play with a small next-word language model, explore an emotion classifier's confusion matrix, see a sign language recognition project, and find skills, experience and contact details. Teal, yellow and purple design.">
+<meta name="description" content="Ranim Yasser, AI and machine learning engineer in Alexandria, Egypt.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: confident and plain, every number checkable
+   IDEA: the page is a model's output, coloured by viridis, the colormap of ML plots
+   PICTURE: a working next-word model in the hero; a live confusion matrix below
+   COLOUR and TYPE: viridis teal field, yellow accent, purple close; Red Hat Display and Text
+   LAYOUT: teal hero with portrait and model, white project bands, purple contact band */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101a1e);--ink:light-dark(#14202b,#eaf2f1);--mute:light-dark(#52606c,#a5b6b8);--line:light-dark(#dbe3e4,#2b3b40);--hero:light-dark(#12716f,#0c5253);--wash:light-dark(#e5f3f0,#15272b);--link:light-dark(#0f6664,#6fd3c4);--bar:light-dark(#2aa198,#2f9d94);--y:#fde725;--p:#440154;--d:"Red Hat Display","Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--d);line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(38px,5vw,52px);font-weight:800}h2{font-size:clamp(28px,3.6vw,38px);font-weight:800}h3{font-size:20px;font-weight:700}
+p{margin:0}a{color:var(--link)}
+:focus-visible{outline:3px solid var(--bar);outline-offset:3px;border-radius:4px}
+.in{max-width:1160px;margin:auto}.band{padding:clamp(48px,7vw,88px) max(5vw,16px)}
+.mute{color:var(--mute)}.small{font-size:14px}
+.wash{background:var(--wash)}
+/* hero */
+.hero{background:var(--hero);color:#fff;padding:0 max(5vw,16px) clamp(40px,5vw,64px)}
+.hero :focus-visible{outline-color:var(--y)}.lm :focus-visible{outline-color:var(--bar)}.end :focus-visible{outline-color:var(--y)}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;padding:14px 0}nav a{color:#fff;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}nav a:hover{text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:3px;text-underline-offset:6px}nav a:last-child{margin-left:auto}
+.open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(28px,4vw,60px);align-items:center;padding-top:20px}
+.who{display:grid;gap:18px}.id{display:flex;gap:22px;align-items:center}.id img{width:132px;height:164px;object-fit:cover;object-position:50% 25%;border-radius:10px;flex:none;box-shadow:10px 10px 0 var(--y)}
+.role{font:600 20px/1.3 var(--d);margin-top:10px}.lede{font-size:17px;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:10px}.btn{min-height:46px;display:inline-flex;align-items:center;padding:0 20px;border-radius:8px;font:700 16px "Red Hat Text",sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s}.btn:hover{transform:translateY(-2px)}
+.b1{background:var(--y);color:#14202b}.b2{border-color:#ffffff8c;color:#fff;background:none}
+/* model */
+.lm{background:var(--bg);color:var(--ink);border-radius:14px;padding:clamp(18px,2.4vw,28px);box-shadow:0 24px 50px -24px #00201f}
+.lm h2{font-size:20px}.say{min-height:116px;margin:14px 0 12px;font:700 clamp(23px,2.6vw,29px)/1.3 var(--d)}
+.say span{display:inline-block;margin-right:.28em;animation:pop .35s both}.say .dot{margin-left:-.28em}.say i{display:inline-block;width:3px;height:1em;background:var(--bar);vertical-align:-.12em;animation:blink 1.1s steps(1) infinite}
+@keyframes pop{from{transform:translateY(8px) scale(.9)}}@keyframes blink{50%{opacity:0}}
+.opts{display:grid;gap:6px;min-height:278px;align-content:start}
+.opt{position:relative;display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:none;color:inherit;font:600 16px "Red Hat Text",sans-serif;cursor:pointer;overflow:hidden;text-align:left;width:100%}
+.opt::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--y);opacity:.8;transition:width .4s}
+.opt *{position:relative}.opt:hover{border-color:var(--ink)}.opt{color:var(--ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .opt::before{background:#7a6f00}}:root[data-theme=dark] .opt::before{background:#7a6f00}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:14px}.ctl .btn{min-height:44px;background:var(--hero);color:#fff;padding:0 16px}.ctl .alt{background:none;color:var(--ink);border-color:var(--line)}
+.temp{display:grid;gap:0;flex:1 1 150px;font-size:14px}.temp input{width:100%;height:30px;accent-color:var(--bar);margin:0}
+/* sections */
+.head{display:grid;gap:12px;max-width:760px;margin-bottom:34px}.head p{font-size:17px}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.flow{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+.flow li{position:relative;background:var(--c);color:var(--t,#fff);border-radius:10px;padding:18px}.flow b{display:block;font:700 18px/1.2 var(--d);margin-bottom:6px}.flow li:not(:last-child)::after{content:"";position:absolute;left:100%;top:50%;margin:-9px 0 0 5px;border:9px solid transparent;border-left:14px solid var(--c)}
+.fig{position:relative;height:320px}.fig svg{position:absolute;inset:0;width:100%;height:100%}.fig text{font:600 14px "Red Hat Text",sans-serif;fill:var(--mute)}
+.part{display:grid;gap:14px}.part ul{margin:0;padding-left:20px;display:grid;gap:8px}.part li::marker{color:var(--bar)}
+.nums{display:flex;flex-wrap:wrap;gap:16px 36px;margin:4px 0}.nums b{display:block;font:800 34px/1.1 var(--d);font-variant-numeric:tabular-nums}.nums span{font-size:14px;color:var(--mute)}
+.app{display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;align-items:center;margin-top:8px}.app img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+/* matrix */
+.cm{border-collapse:separate;border-spacing:3px;width:100%;table-layout:fixed}.cm th{font-size:14px;font-weight:600;padding:0}.cm tbody th{text-align:right;padding-right:8px;width:80px}.cm thead th:first-child{width:80px}.cm td{padding:0}
+.cm button{width:100%;min-height:54px;border:0;border-radius:5px;font:700 16px var(--d);cursor:pointer;font-variant-numeric:tabular-nums;transition:transform .15s;padding:0}.cm button:hover,.cm button.on{transform:scale(1.08);box-shadow:0 0 0 3px var(--ink)}
+.read{min-height:84px;padding:16px 18px;border-radius:10px;background:var(--wash);font-size:17px}
+/* work */
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{border-radius:12px;padding:24px;background:var(--c);color:var(--t);display:flex;flex-direction:column;gap:10px;transition:transform .25s}.card:hover{transform:translateY(-5px)}.card a{color:inherit;font-weight:700;margin-top:auto;min-height:44px;display:inline-flex;align-items:flex-end}.card .n{font:800 34px/1 var(--d)}.card .n small{font:600 14px "Red Hat Text",sans-serif;margin-left:6px}.wide{grid-column:span 2}
+.vae{display:grid;gap:8px;font-size:14px}.vae img{width:100%;display:block;border-radius:6px;image-rendering:pixelated}
+.more{margin:34px 0 0;width:100%;border-collapse:collapse}.more td,.more th{text-align:left;padding:13px 16px 13px 0;border-top:1px solid var(--line);vertical-align:top}.more th{font-weight:700;width:30%}
+.jobs{list-style:none;margin:0;padding:0}.jobs li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:14px 0;border-top:1px solid var(--line)}.jobs time{color:var(--mute);font-size:14px;padding-top:2px}.side{display:grid;gap:34px}.side h3{margin-bottom:10px}.tags{display:flex;flex-wrap:wrap;gap:8px}.tags span{padding:4px 12px;border-radius:6px;background:var(--bg);font-weight:500;font-size:15px}.cert{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-top:1px solid var(--line)}.cert span:last-child{color:var(--mute);white-space:nowrap}
+.end{background:var(--p);color:#fff}.end h2{max-width:15em}.end a:not(.btn){color:var(--y)}.reach{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:20px 28px;margin:30px 0}.reach div{overflow-wrap:anywhere}.reach span{display:block;font-size:14px;color:#e0cfe8}.reach b{font-weight:600}
+@media(max-width:900px){.open,.two{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow li::after{display:none}.work{grid-template-columns:repeat(2,minmax(0,1fr))}.reach{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){nav a:last-child{margin-left:0}nav{gap:0 18px}.id img{width:104px;height:132px}.id{gap:20px}.id h1{font-size:34px}.role{font-size:17px}.work,.reach{grid-template-columns:minmax(0,1fr)}.wide{grid-column:auto}.jobs li{grid-template-columns:minmax(0,1fr);gap:0}.cm{border-spacing:2px}.cm thead th:first-child,.cm tbody th{width:64px;padding-right:5px}.cm thead th:not(:first-child){writing-mode:vertical-rl;transform:rotate(180deg);height:70px;text-align:left}.cm button{min-height:46px;font-size:14px}.more th,.more td{display:block;width:auto;padding:4px 0;border:0}.more tr{display:block;padding:12px 0;border-top:1px solid var(--line)}.say{min-height:124px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<header class="hero"><div class="in">
+<nav aria-label="Main"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href="https://ranimyassaf.github.io/" target="_blank" rel="noopener">Software portfolio</a></nav>
+<div class="open">
+ <div class="who">
+  <div class="id"><img src="profile.jpg" alt="Portrait of Ranim Yasser" width="132" height="164"><div><h1>Ranim Yasser</h1><p class="role">AI and Machine Learning Engineer</p></div></div>
+  <p class="lede">I build AI systems end to end, across computer vision, language and speech. I work in PyTorch, TensorFlow, LangChain and Hugging Face, and I bring models into apps people can use.</p>
+  <div class="btns"><a class="btn b1" href="#projects">See my projects</a><a class="btn b2" href="https://github.com/Ranimyassaf" target="_blank" rel="noopener">GitHub</a><a class="btn b2" href="https://www.linkedin.com/in/ranim-yasser" target="_blank" rel="noopener">LinkedIn</a></div>
+ </div>
+ <div class="lm">
+  <h2>Pick the next word</h2>
+  <div class="say" id="say" aria-live="off"></div>
+  <div class="opts" id="opts"></div>
+  <div class="ctl"><button class="btn" id="go" type="button">Write it for me</button><button class="btn alt" id="reset" type="button">Start over</button><label class="temp" for="temp">Randomness<input id="temp" type="range" min="0.4" max="2" step="0.1" value="1"></label></div>
+  <p class="small mute" style="margin-top:12px">A small trigram language model, trained in your browser on sentences about my work. Like any language model, it can get things wrong.</p>
+ </div>
+</div></div></header>
+
+<main>
+<section class="band" id="projects"><div class="in">
+ <div class="head"><h2>Nabra: real-time sign language translation</h2><p>My graduation project (grade A) helps deaf and hearing people talk to each other in English and Arabic. It turns signs into text and speech, and speech or text into signs.</p></div>
+ <ol class="flow"><li style="--c:#440154"><b>Camera</b>The phone captures the signer</li><li style="--c:#3b528b"><b>MediaPipe</b>Finds body and hand landmarks</li><li style="--c:#17706f"><b>Sign model</b>Predicts the sign, served with FastAPI</li><li style="--c:#fde725;--t:#14202b"><b>Text or voice</b>Can speak in the user's own cloned voice</li></ol>
+ <div class="two">
+  <div><h3>The team's sign model reached 81.9% validation accuracy</h3><p class="small mute" style="margin:6px 0 10px">Top-1 accuracy over 80 training epochs, with a learning-rate restart at epoch 50</p><div class="fig"><svg id="curve" role="img" aria-label="Line chart of sign model accuracy over 80 epochs. Validation accuracy peaks at 81.9 percent."></svg></div><p class="small mute" style="margin-top:8px">Training scores are lower because those clips are distorted on purpose to make the model sturdier.</p></div>
+  <div class="part">
+   <div class="nums"><div><b>2,731</b><span>English signs</span></div><div><b>408</b><span>Arabic signs</span></div></div>
+   <h3>What I built</h3>
+   <ul><li>Connected the vision and deep learning models to the app for real-time recognition</li><li>Voice cloning with XTTS-v2 and OpenVoice V2</li><li>A RAG chatbot with LangChain and the OpenAI API</li><li>The cross-platform Flutter app</li></ul>
+   <div class="app"><img src="nabra.jpg" alt="Nabra app showing Arabic and English sign language services" width="540" height="710"><p><a href="https://github.com/Ranimyassaf/Sign-Language-Translator" target="_blank" rel="noopener">View the code on GitHub</a></p></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band wash" id="emotion"><div class="in two">
+ <div><table class="cm" id="cm"><caption class="small mute" style="caption-side:bottom;text-align:left;padding-top:8px">Rows are the true emotion, columns the prediction. 2,000 test messages.</caption></table></div>
+ <div class="part"><h2>Reading emotion in text, 92.6% accurate</h2><p>I fine-tuned DistilBERT to sort messages into six emotions, training on 16,000 examples with Hugging Face. Macro F1 on the test set is 0.88.</p><p>Its hardest calls are the human ones: love is often read as joy, and surprise as fear.</p><p class="read" id="read" aria-live="polite" style="background:var(--bg)"></p><p><a href="https://github.com/Ranimyassaf/Transformer-Emotion-Detection" target="_blank" rel="noopener">View the code on GitHub</a></p></div>
+</div></section>
+
+<section class="band"><div class="in">
+ <div class="head"><h2>More models I have built</h2></div>
+ <div class="work">
+  <article class="card wide" style="--c:#440154;--t:#fff"><h3>Variational autoencoder</h3><p>Squeezes a handwritten digit into 20 numbers, then draws it back from them.</p><div class="vae"><span>Original digits</span><img src="vae-in.png" alt="Ten handwritten digits from the MNIST test set"><span>Redrawn by my model</span><img src="vae-out.png" alt="The same ten digits reconstructed by the model"></div><a href="https://github.com/Ranimyassaf/VAE-MNIST-Binarized" target="_blank" rel="noopener">View the code</a></article>
+  <article class="card" style="--c:#fde725;--t:#14202b"><h3>GPT-style language model</h3><p>A Transformer written from scratch in PyTorch, with multi-head self-attention and positional encoding, trained on TinyStories to write short stories. A five-person team project.</p><a href="https://github.com/Ranimyassaf/gpt2_from-scratch" target="_blank" rel="noopener">View the code</a></article>
+  <article class="card" style="--c:#3b528b;--t:#fff"><h3>Emotion in speech</h3><p class="n">81.9%<small>best of 5 folds</small></p><p>A CNN that hears eight emotions in the RAVDESS recordings.</p><a href="https://github.com/Ranimyassaf/Speech-Recognition-Deep-Learning" target="_blank" rel="noopener">View the code</a></article>
+  <article class="card" style="--c:#17706f;--t:#fff"><h3>Face recognition</h3><p class="n">92%<small>verification accuracy</small></p><p>A CNN system built with TensorFlow and OpenCV on more than 1,000 images.</p></article>
+  <article class="card" style="--c:#5ec962;--t:#14202b"><h3>Efficient fine-tuning</h3><p class="n">0.45%<small>of weights trained</small></p><p>Adapted FLAN-T5 with LoRA, and compared it with IA3.</p><a href="https://github.com/Ranimyassaf/peft-lora-ia3-flan-t5-dolly" target="_blank" rel="noopener">View the code</a></article>
+ </div>
+ <table class="more"><tbody>
+  <tr><th>Word2Vec and named entities</th><td>Skip-gram embeddings with negative sampling from scratch, then used to train an entity recognizer in PyTorch.</td></tr>
+  <tr><th><a href="https://github.com/Ranimyassaf/translation-model-evaluation" target="_blank" rel="noopener">Translation evaluation</a></th><td>T5-small adapted with LoRA for English to German, scored with BLEU and ROUGE.</td></tr>
+  <tr><th><a href="https://github.com/Ranimyassaf/long-context" target="_blank" rel="noopener">Question answering with RAG</a></th><td>Sentence Transformers retrieve the right passage, then a language model answers.</td></tr>
+  <tr><th><a href="https://github.com/Ranimyassaf/GAN-Image-Generation" target="_blank" rel="noopener">Image generation</a></th><td>A generative adversarial network trained on handwritten digits.</td></tr>
+ </tbody></table>
+</div></section>
+
+<section class="band wash" id="experience"><div class="in two">
+ <div><h2 style="margin-bottom:24px">Experience</h2><ol class="jobs" id="jobs"></ol></div>
+ <div class="side">
+  <div><h3>AI and machine learning</h3><div class="tags" data-t="PyTorch,TensorFlow,Keras,Hugging Face,LangChain,LLMs,RAG,Transformers,Prompt engineering,OpenCV,MediaPipe"></div></div>
+  <div><h3>Programming and tools</h3><div class="tags" data-t="Python,Java,JavaScript,SQL,Dart,PHP,FastAPI,Flutter,React Native,AWS,Git,Linux,Jupyter,MATLAB,WebSockets,MySQL,SQLite,SQL Server"></div></div>
+  <div><h3>Education</h3><p><b>B.Sc. Computer Science, Intelligent Systems</b><br><span class="mute">Alexandria National University, 2022 to 2026</span></p></div>
+  <div><h3>Certifications</h3><div class="cert"><span>Generative AI Track, DEPI</span><span>2026</span></div><div class="cert"><span>AI for Everyone, Mahara Tech</span><span>2025</span></div><div class="cert"><span>AWS Cloud Foundations, AWS Academy</span><span>2024</span></div><div class="cert"><span>Quantum Computing Fundamentals, QWorld</span><span>2024</span></div><div class="cert"><span>React Native Development, Udemy</span><span>2024</span></div></div>
+ </div>
+</div></section>
+</main>
+<footer class="band end" id="contact"><div class="in"><h2>Have an AI project or role in mind? Let's talk.</h2>
+ <div class="reach"><div><span>Email</span><b id="mail">ranimyasser5050@gmail.com</b></div><div><span>Phone</span><a href="tel:+201001948091"><b>+20 100 194 8091</b></a></div><div><span>LinkedIn</span><a href="https://www.linkedin.com/in/ranim-yasser" target="_blank" rel="noopener"><b>ranim-yasser</b></a></div><div><span>GitHub</span><a href="https://github.com/Ranimyassaf" target="_blank" rel="noopener"><b>Ranimyassaf</b></a></div></div>
+ <button class="btn b1" id="copy" type="button">Copy email</button><p class="small" style="margin-top:36px;color:#e0cfe8">Alexandria, Egypt. Arabic (native) and English (professional).</p></div></footer>
+<script>
+{
+const $=id=>document.getElementById(id),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* trigram model, mixed with bigrams */
+const corpus=`Ranim builds AI systems end to end
+Ranim builds language models from scratch in PyTorch
+Ranim builds chatbots with LangChain and OpenAI
+Ranim builds mobile apps with Flutter and FastAPI
+Ranim builds apps that translate sign language
+Ranim trains neural networks in PyTorch and TensorFlow
+Ranim trains language models on short stories
+Ranim trains models that recognize emotion in text
+Ranim trains models that recognize emotion in speech
+Ranim trains models that recognize faces
+Ranim trains Transformers from scratch in PyTorch
+Ranim fine-tunes Transformers with Hugging Face
+Ranim fine-tunes language models with LoRA
+Ranim fine-tunes models that recognize emotion in text
+Ranim works with computer vision and language models
+Ranim works with Python and SQL
+Ranim works with speech and language
+Ranim studied intelligent systems in Alexandria
+Ranim studied generative AI with DEPI`.split('\n').map(s=>[...s.split(' '),'.']);
+const T={},B={},add=(m,k,w)=>{(m[k]??={})[w]=(m[k][w]||0)+1};
+for(const s of corpus){const x=['^','^',...s];for(let i=2;i<x.length;i++){add(T,x[i-2]+' '+x[i-1],x[i]);add(B,x[i-1],x[i])}}
+let words=['Ranim'],timer=0;
+const norm=o=>{const t=Object.values(o).reduce((a,b)=>a+b,0);return Object.fromEntries(Object.entries(o).map(([k,v])=>[k,v/t]))};
+const predict=()=>{const x=['^','^',...words],a=x.at(-2),b=x.at(-1),t=T[a+' '+b],g=norm(B[b]||{'.':1}),p={};const tn=t?norm(t):null;for(const w of Object.keys({...tn,...g}))p[w]=tn?.85*(tn[w]||0)+.15*(g[w]||0):g[w];const k=+$('temp').value;for(const w in p)p[w]=p[w]**(1/k);return Object.entries(norm(p)).sort((u,v)=>v[1]-u[1])};
+const done=()=>words.at(-1)==='.';
+function show(){
+ const s=$('say');s.replaceChildren();words.forEach((w,i)=>{const e=document.createElement('span');e.textContent=w;if(w==='.')e.className='dot';if(i<words.length-1)e.style.animation='none';s.append(e)});if(!done())s.append(document.createElement('i'));
+ const o=$('opts');o.replaceChildren();const fin=done(),kept=words;if(fin){const n=document.createElement('p');n.textContent='Start another sentence:';n.className='small mute';o.append(n);words=['Ranim']}const ps=predict();words=kept;
+ for(const [w,p] of ps.slice(0,5)){const b=document.createElement('button');b.type='button';b.className='opt';b.style.setProperty('--w',p*100+'%');const n=document.createElement('span');n.textContent=w==='.'?'(end of sentence)':w;const v=document.createElement('span');v.textContent=p<.01?'<1%':Math.round(p*100)+'%';b.append(n,v);b.onclick=()=>{stop();if(fin)words=['Ranim'];words.push(w);show()};o.append(b)}
+}
+const stop=()=>{clearInterval(timer);timer=0;$('go').textContent='Write it for me'};
+function step(){if(done()||words.length>14)return stop();let r=Math.random();const ps=predict();let w=ps[0][0];for(const [k,p] of ps){if((r-=p)<=0){w=k;break}}words.push(w);show();if(done())stop()}
+function write(){if(timer)return stop();if(done())words=['Ranim'];show();if(still){while(!done()&&words.length<15){step()}return}$('go').textContent='Pause';timer=setInterval(step,650)}
+$('go').onclick=write;$('reset').onclick=()=>{stop();words=['Ranim'];show()};$('temp').oninput=show;show();
+if(!still)setTimeout(()=>{if(!timer&&words.length===1)write()},1400);
+
+/* training curve, read from the saved checkpoint */
+const H={"train": [0.03, 0.04, 0.02, 0.07, 0.14, 0.39, 0.77, 1.44, 2.55, 4.29, 6.34, 9.3, 12.13, 16.06, 19.48, 22.61, 25.56, 29.76, 29.6, 31.67, 33.89, 36.03, 38.12, 39.3, 39.92, 41.34, 42.14, 43.97, 47.18, 48.27, 48.23, 50.83, 50.88, 52.12, 55.17, 54.08, 56.08, 60.38, 60.13, 59.57, 59.46, 62.28, 64.47, 61.14, 62.71, 63.63, 66.26, 65.26, 64.17, 64.5, 55.07, 53.11, 51.33, 52.5, 54.41, 53.07, 52.17, 54.83, 54.89, 56.53, 55.72, 58.59, 56.84, 56.33, 58.5, 59.35, 59.05, 60.39, 63.76, 62.85, 63.27, 63.36, 62.4, 64.4, 66.68, 66.79, 65.92, 64.91, 69.2, 67.02], "val": [0.09, 0.07, 0.06, 0.12, 0.44, 0.7, 1.93, 3.16, 3.21, 5.69, 8.53, 13.51, 18.12, 21.09, 26.12, 27.09, 34.27, 37.08, 41.07, 44.96, 42.64, 43.7, 47.91, 53.41, 52.85, 52.06, 54.59, 56.41, 58.29, 60.72, 62.59, 65.23, 67.74, 68.29, 68.86, 69.37, 72.03, 73.67, 74.01, 74.23, 76.02, 76.67, 78.47, 78.67, 79.44, 79.59, 79.96, 79.99, 80.18, 80.24, 65.09, 63.78, 65.82, 68.74, 65.37, 63.49, 64.46, 64.54, 70.11, 71.5, 73.24, 72.61, 72.08, 73.13, 73.87, 74.05, 76.7, 77.5, 78.47, 78.36, 78.52, 79.81, 79.4, 81.06, 81.06, 80.96, 81.56, 81.87, 81.66, 81.62]},svg=$('curve');
+const draw=()=>{const W=svg.clientWidth,Ht=svg.clientHeight;if(!W)return;const l=44,r=16,t=26,b=34,n=H.val.length,x=i=>l+(W-l-r)*i/(n-1),y=v=>t+(Ht-t-b)*(1-v/100),path=a=>a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('');
+ let g='';for(const v of [0,25,50,75,100])g+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${l-8}" y="${y(v)+5}" text-anchor="end">${v}%</text>`;
+ for(const e of [1,20,40,60,80])g+=`<text x="${x(e-1)}" y="${Ht-8}" text-anchor="${e===80?'end':e===1?'start':'middle'}">${e===80&&W>440?'Epoch 80':e}</text>`;
+ const k=H.val.indexOf(Math.max(...H.val));
+ svg.innerHTML=g+`<path d="${path(H.train)}" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="5 4"/><path d="${path(H.val)}" fill="none" stroke="var(--bar)" stroke-width="4" stroke-linejoin="round"/><circle cx="${x(k)}" cy="${y(H.val[k])}" r="7" fill="var(--y)" stroke="var(--ink)" stroke-width="2"/><text x="${W-r}" y="${y(H.val[k])-16}" text-anchor="end" style="fill:var(--ink);font-weight:700">Validation ${H.val[k].toFixed(1)}%</text><text x="${W-r}" y="${y(H.train.at(-1))+56}" text-anchor="end">Training</text>`};
+const ro=new ResizeObserver(draw);ro.observe(svg);draw();
+
+/* confusion matrix */
+const L=['sadness','joy','love','anger','fear','surprise'],M=[[561,3,0,11,5,1],[3,654,28,4,0,6],[0,27,130,2,0,0],[10,3,0,254,8,0],[4,0,0,4,206,10],[3,1,0,0,16,46]];
+const V=[[68,1,84],[59,82,139],[33,145,140],[94,201,98],[253,231,37]],vir=f=>{const q=f*4,i=Math.min(3,q|0),u=q-i;return V[i].map((c,j)=>Math.round(c+(V[i+1][j]-c)*u))};
+const cm=$('cm'),sum=a=>a.reduce((p,c)=>p+c,0);
+cm.insertAdjacentHTML('beforeend','<thead><tr><th></th>'+L.map(x=>`<th scope="col">${x}</th>`).join('')+'</tr></thead><tbody>'+M.map((row,i)=>`<tr><th scope="row">${L[i]}</th>`+row.map((v,j)=>{const f=Math.sqrt(v/sum(row)),c=vir(f);return `<td><button type="button" data-i="${i}" data-j="${j}" aria-label="True ${L[i]}, predicted ${L[j]}: ${v}" style="background:rgb(${c});color:${f>.55?'#14202b':'#fff'}">${v}</button></td>`}).join('')+'</tr>').join('')+'</tbody>');
+const tell=b=>{cm.querySelector('.on')?.classList.remove('on');b.classList.add('on');const i=+b.dataset.i,j=+b.dataset.j,v=M[i][j],s=sum(M[i]);$('read').textContent=i===j?`Of ${s} ${L[i]} messages, the model got ${v} right (${Math.round(v/s*100)}%).`:`Of ${s} ${L[i]} messages, the model mistook ${v||'none'} for ${L[j]}${v?` (${(v/s*100).toFixed(1)}%)`:''}.`};
+for(const ev of ['click','mouseover','focusin'])cm.addEventListener(ev,e=>{const b=e.target.closest('button');if(b)tell(b)});
+tell(cm.querySelector('[data-i="2"][data-j="1"]'));
+
+$('jobs').innerHTML=[['Nov 2024 to Jul 2026','Generative AI Trainee','Digital Egypt Pioneers Initiative (DEPI)','LLMs, Transformers and RAG. Built AI applications with OpenAI APIs, Hugging Face and LangChain.'],['Aug to Sep 2025','Software Engineer Intern','Bibliotheca Alexandrina','Digital library systems and internal tools.'],['Aug to Sep 2025','Web Developer Intern','National Telecommunication Institute','Responsive web interfaces.'],['Jul to Sep 2025','Quantum Engineer Intern','QWorld','Quantum computing concepts and circuit simulation.'],['Aug 2025','Software Engineer Intern','CIB Egypt','Backend development in banking technology.'],['Jun to Jul 2025','Software Engineer Intern','Alexandria Electricity Distribution Company','SQL Server query and schema optimization.'],['Sep 2024 to Jan 2025','Cloud Engineer Intern','Amazon Web Services (AWS)','Deployed and managed cloud applications.'],['Jul to Aug 2024','Software Development Intern','CivilSoft','Launched a React Native app for more than 100 employees.']].map(j=>`<li><time>${j[0]}</time><div><b>${j[1]}</b>, ${j[2]}<br><span class="mute">${j[3]}</span></div></li>`).join('');
+document.querySelectorAll('[data-t]').forEach(e=>{e.innerHTML=e.dataset.t.split(',').map(t=>`<span>${t}</span>`).join('')});
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('mail').textContent);$('copy').textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($('mail'));getSelection().removeAllRanges();getSelection().addRange(r);$('copy').textContent='Selected, press Ctrl+C'}};
+/* cards slide up gently; they stay visible throughout */
+if(!still&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.animate([{transform:'translateY(36px)'},{transform:'none'}],{duration:700,easing:'cubic-bezier(.2,.7,.2,1)'})}}),{threshold:.1});document.querySelectorAll('.card,.flow li,.head,.jobs li').forEach(e=>io.observe(e))}
+}
+</script></body></html>
